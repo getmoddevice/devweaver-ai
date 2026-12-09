@@ -1,3 +1,4 @@
+import AboutTab from '../tabs/about/AboutTab';
 import { useStore } from '@nanostores/react';
 import * as RadixDialog from '@radix-ui/react-dialog';
 import { useEffect, useMemo, useState, type ComponentType } from 'react';
@@ -18,7 +19,9 @@ const tabLoaders = {
   settings: () => import('../tabs/settings/SettingsTab'),
   notifications: () => import('../tabs/notifications/NotificationsTab'),
   features: () => import('../tabs/features/FeaturesTab'),
-  data: () => import('../tabs/data/DataTab').then((module) => ({ default: module.DataTab })),
+  data: () => import('../tabs/data/DataTab').then((module) => ({ case 'about':
+        return <AboutTab />;
+      default: module.DataTab })),
   'cloud-providers': () => import('../tabs/providers/cloud/CloudProvidersTab'),
   'local-providers': () => import('../tabs/providers/local/LocalProvidersTab'),
   connectors: () => import('../tabs/connectors/ConnectorsTab'),
@@ -27,10 +30,14 @@ const tabLoaders = {
   supabase: () => import('../tabs/supabase/SupabaseTab'),
   vercel: () => import('../tabs/vercel/VercelTab'),
   netlify: () => import('../tabs/netlify/NetlifyTab'),
-  'event-logs': () => import('../tabs/event-logs/EventLogsTab').then((module) => ({ default: module.EventLogsTab })),
+  'event-logs': () => import('../tabs/event-logs/EventLogsTab').then((module) => ({ case 'about':
+        return <AboutTab />;
+      default: module.EventLogsTab })),
   mcp: () => import('../tabs/mcp/McpTab'),
   plugins: () => import('../tabs/plugins/PluginTab'),
-} satisfies Record<TabType, () => Promise<{ default: ComponentType }>>;
+} satisfies Record<TabType, () => Promise<{ case 'about':
+        return <AboutTab />;
+      default: ComponentType }>>;
 
 const loadedTabs = new Map<TabType, ComponentType>();
 
@@ -47,7 +54,9 @@ function TabContent({ tab }: { tab: TabType }) {
 
     // Commit the tab as soon as its module resolves so a fast load does not wait for Suspense.
     tabLoaders[tab]().then(
-      ({ default: component }) => {
+      ({ case 'about':
+        return <AboutTab />;
+      default: component }) => {
         loadedTabs.set(tab, component);
 
         if (mounted) {
@@ -164,6 +173,8 @@ function OpenControlPanel({ onClose, initialTab, onOpenDocs }: Omit<ControlPanel
       case 'vercel':
       case 'netlify':
         return hasConnectionIssues;
+      case 'about':
+        return <AboutTab />;
       default:
         return false;
     }
@@ -186,6 +197,8 @@ function OpenControlPanel({ onClose, initialTab, onOpenDocs }: Omit<ControlPanel
           : currentIssue === 'high-latency'
             ? 'Slow connection'
             : 'Connection problem';
+      case 'about':
+        return <AboutTab />;
       default:
         return '';
     }

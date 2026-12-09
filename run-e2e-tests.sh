@@ -1,9 +1,9 @@
 #!/bin/bash
 
-# E2E Test Runner Script for Bolt.diy
+# E2E Test Runner Script for DevWeaver AI
 # This script runs the complete E2E test suite using Playwright
 
-echo "🚀 Starting Bolt.diy E2E Test Suite"
+echo "🚀 Starting DevWeaver AI E2E Test Suite"
 echo "===================================="
 echo ""
 

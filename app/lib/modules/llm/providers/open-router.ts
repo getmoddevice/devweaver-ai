@@ -47,7 +47,6 @@ export default class OpenRouterProvider extends BaseProvider {
         .filter(
           (model) => !model.architecture?.output_modalities || model.architecture.output_modalities.includes('text'),
         )
-        .sort((a, b) => a.name.localeCompare(b.name))
         .map((m) => {
           // Get accurate context window from OpenRouter API
           const contextWindow = m.context_length || 32000; // Use API value or fallback
@@ -55,14 +54,34 @@ export default class OpenRouterProvider extends BaseProvider {
           // Cap at reasonable limits to prevent issues (OpenRouter has some very large models)
           const maxAllowed = 2000000; // 2M tokens max for safety
           const finalContext = Math.min(contextWindow, maxAllowed);
+          const isFree =
+            m.id === 'openrouter/free' || (Number(m.pricing.prompt) === 0 && Number(m.pricing.completion) === 0);
 
           return {
             name: m.id,
-            label: `${m.name} - in:$${(Number(m.pricing.prompt) * 1_000_000).toFixed(2)} out:$${(Number(m.pricing.completion) * 1_000_000).toFixed(2)} - context ${finalContext >= 1000000 ? Math.floor(finalContext / 1000000) + 'M' : Math.floor(finalContext / 1000) + 'k'}`,
+            label:
+              m.id === 'openrouter/free'
+                ? 'OpenRouter (Free Models Router)'
+                : `${m.name} - in:$${(Number(m.pricing.prompt) * 1_000_000).toFixed(2)} out:$${(Number(m.pricing.completion) * 1_000_000).toFixed(2)} - context ${finalContext >= 1000000 ? Math.floor(finalContext / 1000000) + 'M' : Math.floor(finalContext / 1000) + 'k'}`,
             provider: this.name,
-            isFree: Number(m.pricing.prompt) === 0 && Number(m.pricing.completion) === 0,
+            isFree,
             maxTokenAllowed: finalContext,
           };
+        })
+        .sort((a, b) => {
+          if (a.name === 'openrouter/free') {
+            return -1;
+          }
+
+          if (b.name === 'openrouter/free') {
+            return 1;
+          }
+
+          if (Boolean(a.isFree) !== Boolean(b.isFree)) {
+            return a.isFree ? -1 : 1;
+          }
+
+          return a.label.localeCompare(b.label);
         });
     } catch (error) {
       console.error('Error getting OpenRouter models:', error);

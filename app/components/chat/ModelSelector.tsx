@@ -181,9 +181,24 @@ export const ModelSelector = ({
       })
       .filter((model) => model.searchMatches)
       .sort((a, b) => {
-        // Sort by search score (highest first), then by label
+        // Sort by search score (highest first), then prioritize free models, then by label
         if (modelMenu.debouncedQuery) {
           return b.searchScore - a.searchScore;
+        }
+
+        if (a.name === 'openrouter/free') {
+          return -1;
+        }
+
+        if (b.name === 'openrouter/free') {
+          return 1;
+        }
+
+        const aFree = isModelLikelyFree(a, provider?.name);
+        const bFree = isModelLikelyFree(b, provider?.name);
+
+        if (aFree !== bFree) {
+          return aFree ? -1 : 1;
         }
 
         return a.label.localeCompare(b.label);

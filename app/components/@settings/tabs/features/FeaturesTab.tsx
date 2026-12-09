@@ -187,7 +187,7 @@ export default function FeaturesTab() {
       {
         id: 'autoSelectTemplate',
         title: 'Automatic template selection',
-        description: 'Let Bolt pick a starter template when you create an app.',
+        description: 'Let DevWeaver AI pick a starter template when you create an app.',
         icon: 'i-ph:selection',
         enabled: autoSelectTemplate,
       },
@@ -257,7 +257,7 @@ export default function FeaturesTab() {
               Prompt library
             </h4>
             <p className="text-xs text-bolt-elements-textSecondary mt-0.5">
-              Choose the system prompt Bolt sends with your requests.
+              Choose the system prompt DevWeaver AI sends with your requests.
             </p>
           </div>
           <select

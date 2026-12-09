@@ -6,7 +6,7 @@ const XML_TOOL_CALL_OPEN = '<tool_call>';
 const XML_TOOL_CALL_CLOSE = '</tool_call>';
 
 const UNSUPPORTED_TOOL_CALL_NOTICE =
-  'The selected model returned an unsupported tool call instead of a Bolt file action. Choose a model with tool-calling support or ask it to use a Bolt artifact.';
+  'The selected model returned an unsupported tool call instead of a DevWeaver AI file action. Choose a model with tool-calling support or ask it to use a DevWeaver AI artifact.';
 
 const TOOL_CALL_MARKERS = [
   { open: TOOL_CALL_OPEN, close: TOOL_CALL_CLOSE, type: 'native' as const },

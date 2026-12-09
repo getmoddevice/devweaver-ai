@@ -103,10 +103,10 @@ export default function PluginTab() {
   const [draftStep, setDraftStep] = useState(0);
 
   const [draft, setDraft] = useState<Draft>({
-    id: 'boltdiy.text-utilities',
+    id: 'devweaver.text-utilities',
     name: 'Text Utilities',
     description: 'Count and transform text with deterministic tools.',
-    publisher: 'Bolt.diy',
+    publisher: 'GETMODDEVICE',
     license: 'MIT',
     category: 'Productivity',
     version: '1.0.0',

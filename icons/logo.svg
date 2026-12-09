@@ -1,4 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
-  <rect width="16" height="16" rx="2" fill="#1389fd" />
-  <path d="M7.398 9.091h-3.58L10.364 2 8.602 6.909h3.58L5.636 14l1.762-4.909Z" fill="#fff" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" fill="none">
+  <defs>
+    <linearGradient id="dw-icon-bg" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="55%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="36" height="36" rx="10" fill="url(#dw-icon-bg)" />
+  <path
+    d="M10 13.5L15.5 26.5L20 17L24.5 26.5L30 13.5"
+    stroke="#FFFFFF"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M11 20C14 17 17 17 20 20C23 23 26 23 29 20"
+    stroke="#A5F3FC"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+  <circle cx="10" cy="13.5" r="2.2" fill="#FFFFFF" />
+  <circle cx="20" cy="17" r="2.2" fill="#A5F3FC" />
+  <circle cx="30" cy="13.5" r="2.2" fill="#FFFFFF" />
+  <circle cx="15.5" cy="26.5" r="2" fill="#FFFFFF" />
+  <circle cx="24.5" cy="26.5" r="2" fill="#FFFFFF" />
 </svg>

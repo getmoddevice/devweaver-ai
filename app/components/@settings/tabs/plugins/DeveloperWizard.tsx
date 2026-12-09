@@ -46,7 +46,7 @@ export function DeveloperWizard({
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-purple-400">Extensions</p>
           <h2 className="mt-1 text-2xl font-semibold text-bolt-elements-textPrimary">Develop Plugin</h2>
           <p className="mt-1 text-sm text-bolt-elements-textSecondary">
-            Create a validated draft for a supported Bolt adapter.
+            Create a validated draft for a supported DevWeaver AI adapter.
           </p>
         </div>
         <button type="button" onClick={onCancel} className={buttonClass}>

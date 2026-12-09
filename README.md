@@ -1,14 +1,10 @@
-# bolt.diy
+# DevWeaver AI
 
-[![bolt.diy: AI-Powered Full-Stack Web Development in the Browser](./public/social_preview_index(1).jpg)](https://bolt.diy)
+**Weave Full-Stack Web & Mobile Apps Instantly with Free AI Models**
 
-Welcome to **bolt.diy**, the open-source AI developer workspace that lets you select your preferred LLM for every prompt. Build full-stack web applications in the browser with support for 22+ model providers (OpenAI, Anthropic, Gemini, Groq, xAI, DeepSeek, Ollama, LM Studio, and more), or extend it with any provider supported by the Vercel AI SDK. OpenRouter, Anthropic, OpenAI, and Google are enabled by default; enable and configure other providers in Settings.
+Welcome to **DevWeaver AI**, built by **GETMODDEVICE — Md Jubair** ([Official Repository](https://github.com/getmoddevice/bolt.diy)). Build full-stack web and mobile applications in the browser with support for 22+ model providers (Google Gemini, Groq, OpenRouter, OpenAI, Anthropic, DeepSeek, xAI, Ollama, LM Studio, and more). **Google Gemini**, **Groq**, and **OpenRouter (Free Models Router)** appear at the top of the provider list and are enabled by default; enable and configure other providers in Settings.
 
-[Documentation](https://stackblitz-labs.github.io/bolt.diy/) | [FAQ & Troubleshooting](FAQ.md)
-
----
-
-bolt.diy was originally started by [Cole Medin](https://www.youtube.com/@ColeMedin) but has quickly grown into a massive community effort to build the BEST open source AI coding assistant!
+[Official Repository](https://github.com/getmoddevice/bolt.diy) | [FAQ & Troubleshooting](FAQ.md)
 
 ---
 
@@ -35,8 +31,8 @@ bolt.diy was originally started by [Cole Medin](https://www.youtube.com/@ColeMed
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/stackblitz-labs/bolt.diy.git
-cd bolt.diy
+git clone https://github.com/getmoddevice/bolt.diy.git devweaver-ai
+cd devweaver-ai
 pnpm install
 ```
 
@@ -48,7 +44,7 @@ pnpm run dev
 
 Open [http://localhost:5173](http://localhost:5173) in your browser.
 
-> **Pre-built Desktop Binaries**: Prefer a standalone app? Download binaries for Windows, macOS, and Linux from our [Latest Releases](https://github.com/stackblitz-labs/bolt.diy/releases/latest).
+> **Pre-built Desktop Binaries**: Prefer a standalone app? Download binaries for Windows, macOS, and Linux from our [Latest Releases](https://github.com/getmoddevice/bolt.diy/releases/latest).
 
 ---
 
@@ -77,9 +73,9 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
 
 ## Desktop App (Electron)
 
-bolt.diy is also available as a cross-platform desktop application:
+DevWeaver AI is also available as a cross-platform desktop application:
 
-- **Download**: Grab pre-built installers from [Latest Releases](https://github.com/stackblitz-labs/bolt.diy/releases/latest).
+- **Download**: Grab pre-built installers from [Latest Releases](https://github.com/getmoddevice/bolt.diy/releases/latest).
 - **Build from Source**: Select the target for your host platform:
   ```bash
   pnpm electron:build:win   # Windows
@@ -120,7 +116,7 @@ Replace only the placeholders you need and remove or comment out the rest. To us
 ## Features
 
 - **In-Browser Web Development**: Full-stack Node.js development environment powered by WebContainers.
-- **22+ AI Providers**: Cloud (Anthropic, OpenAI, Google, DeepSeek, Groq, xAI, Mistral, etc.) and Local (Ollama, LM Studio). OpenRouter, Anthropic, OpenAI, and Google are enabled by default.
+- **22+ AI Providers**: Cloud (Google Gemini, Groq, OpenRouter, Anthropic, OpenAI, DeepSeek, xAI, Mistral, etc.) and Local (Ollama, LM Studio). Google Gemini, Groq, and OpenRouter (Free Models Router) are prioritized and enabled by default.
 - **Interactive Workbench**: Integrated code editor, terminal, visual diff viewer, and real-time live preview. Opens by default for a started chat and can be reopened after closing.
 - **Starter Setup**: Explicit framework requests select a matching starter in code. Starter files include detected install and development server commands before the first customization request.
 - **Prompt Library**: Choose a system prompt under Settings → Workspace → Features, including Simple Sal for concise guidance and Tiny Tim for smaller models.
@@ -162,11 +158,11 @@ Replace only the placeholders you need and remove or comment out the rest. To us
 ## Contributing & Community
 
 - **Contributing**: Contributions are welcome! Read our [Contributing Guide](CONTRIBUTING.md) and [Project Management Guide](./PROJECT.md) to get started.
-- **Troubleshooting & FAQ**: Common errors and setup fixes are documented in our [FAQ](FAQ.md) and [Official Docs](https://stackblitz-labs.github.io/bolt.diy/).
+- **Troubleshooting & FAQ**: Common errors and setup fixes are documented in our [FAQ](FAQ.md) and [Official Repository](https://github.com/getmoddevice/bolt.diy).
 
 
 ---
 
 ## Licensing
 
-bolt.diy is open-source under the MIT License. It utilizes the [WebContainers API](https://webcontainers.io/enterprise), which has specific commercial licensing terms for enterprise deployment.
+DevWeaver AI is maintained by **GETMODDEVICE — Md Jubair** under the MIT License. It utilizes the [WebContainers API](https://webcontainers.io/enterprise), which has specific commercial licensing terms for enterprise deployment.

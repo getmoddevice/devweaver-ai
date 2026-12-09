@@ -9,6 +9,7 @@ import { TbBrain, TbCloudComputing } from 'react-icons/tb';
 import { toast } from 'react-toastify';
 import { Switch } from '~/components/ui/Switch';
 import { useSettings } from '~/lib/hooks/useSettings';
+import { PRIORITIZED_PROVIDERS } from '~/lib/modules/llm/provider-metadata';
 import { logStore } from '~/lib/stores/logs';
 import { URL_CONFIGURABLE_PROVIDERS } from '~/lib/stores/settings';
 import type { IProviderConfig } from '~/types/model';
@@ -54,6 +55,9 @@ const PROVIDER_ICONS: Record<ProviderName, IconType> = {
 
 // Update PROVIDER_DESCRIPTIONS to use the same type
 const PROVIDER_DESCRIPTIONS: Partial<Record<ProviderName, string>> = {
+  Google: 'Access Google Gemini models with a generous free tier',
+  Groq: 'Ultra-fast free & open-source LLM inference',
+  OpenRouter: 'Access OpenRouter (Free Models Router) and 100+ hosted models',
   Anthropic: 'Access Claude and other Anthropic models',
   Github: 'Use OpenAI models hosted through GitHub infrastructure',
   OpenAI: 'Use GPT-4, GPT-3.5, and other OpenAI models',
@@ -79,7 +83,25 @@ const CloudProvidersTab = () => {
         icon: value.icon,
       }));
 
-    const sorted = newFilteredProviders.sort((a, b) => a.name.localeCompare(b.name));
+    const priorityOrder = new Map<string, number>(PRIORITIZED_PROVIDERS.map((name, idx) => [name, idx]));
+    const sorted = newFilteredProviders.sort((a, b) => {
+      const aPriority = priorityOrder.get(a.name);
+      const bPriority = priorityOrder.get(b.name);
+
+      if (aPriority !== undefined && bPriority !== undefined) {
+        return aPriority - bPriority;
+      }
+
+      if (aPriority !== undefined) {
+        return -1;
+      }
+
+      if (bPriority !== undefined) {
+        return 1;
+      }
+
+      return a.name.localeCompare(b.name);
+    });
     setFilteredProviders(sorted);
 
     // Update category enabled state

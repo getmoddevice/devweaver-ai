@@ -351,7 +351,7 @@ export class BoltShell {
       }
 
       recordTerminalCommand({
-        terminalName: 'Bolt Terminal',
+        terminalName: 'DevWeaver Terminal',
         command,
         output: resp.output,
         exitCode: resp.exitCode,

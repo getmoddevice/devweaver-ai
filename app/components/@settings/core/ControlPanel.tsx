@@ -1,6 +1,7 @@
 import { useStore } from '@nanostores/react';
 import * as RadixDialog from '@radix-ui/react-dialog';
 import { useEffect, useMemo, useState, type ComponentType } from 'react';
+import { DevWeaverLogo } from '~/components/ui/DevWeaverLogo';
 import { AvatarDropdown } from './AvatarDropdown';
 import { TAB_LABELS, TAB_ICONS, TAB_DESCRIPTIONS } from './constants';
 import type { TabType, Profile } from './types';
@@ -227,10 +228,13 @@ function OpenControlPanel({ onClose, initialTab, onOpenDocs }: Omit<ControlPanel
           >
             <div className="relative z-10 flex h-full min-h-0">
               <aside className="flex w-[248px] shrink-0 flex-col border-r border-bolt-elements-borderColor bg-bolt-elements-background-depth-2">
+                <div className="mx-4 mt-4 flex items-center justify-between px-2 pb-2">
+                  <DevWeaverLogo size="sm" />
+                </div>
                 <button
                   type="button"
                   onClick={onClose}
-                  className="mx-4 mt-4 flex appearance-none items-center gap-2 border-0 border-b border-solid border-bolt-elements-borderColor bg-transparent px-2 pb-5 pt-2 text-left text-sm font-semibold text-bolt-elements-textPrimary hover:text-bolt-elements-item-contentAccent"
+                  className="mx-4 mt-1 flex appearance-none items-center gap-2 border-0 border-b border-solid border-bolt-elements-borderColor bg-transparent px-2 pb-4 pt-2 text-left text-sm font-semibold text-bolt-elements-textPrimary hover:text-bolt-elements-item-contentAccent"
                 >
                   <span className="i-ph:arrow-left w-4 h-4" /> Close settings
                 </button>

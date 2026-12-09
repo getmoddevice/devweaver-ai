@@ -4,6 +4,7 @@ import { toggleTheme } from './theme';
 import { DEFAULT_TAB_CONFIG } from '~/components/@settings/core/default-tab-config';
 import type { TabVisibilityConfig, TabWindowConfig, UserTabConfig } from '~/components/@settings/core/types';
 import type { IProviderConfig, IProviderSetting } from '~/types/model';
+import { DEFAULT_ENABLED_PROVIDERS } from '~/lib/modules/llm/provider-metadata';
 import { PROVIDER_LIST } from '~/utils/constants';
 
 export interface Shortcut {
@@ -87,14 +88,14 @@ const getInitialProviderSettings = (): ProviderSetting => {
   const initialSettings: ProviderSetting = {};
 
   /*
-   * Providers remain disabled until the user chooses one during onboarding or
-   * enables it in Settings.
+   * Prioritize free-tier providers (Google Gemini, Groq, and OpenRouter Free Models Router)
+   * by enabling them out of the box.
    */
   PROVIDER_LIST.forEach((provider) => {
     initialSettings[provider.name] = {
       ...provider,
       settings: {
-        enabled: false,
+        enabled: DEFAULT_ENABLED_PROVIDERS.has(provider.name),
       },
     };
   });

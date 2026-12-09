@@ -1,6 +1,8 @@
 import type { ProviderMetadata } from './types';
 
 export const DEFAULT_PROVIDER_NAME = 'OpenRouter';
+export const PRIORITIZED_PROVIDERS = ['Google', 'Groq', 'OpenRouter'] as const;
+export const DEFAULT_ENABLED_PROVIDERS = new Set<string>(PRIORITIZED_PROVIDERS);
 
 // Shared by the model picker and server providers without importing their SDKs.
 export const PROVIDER_METADATA = {
@@ -946,6 +948,13 @@ export const PROVIDER_METADATA = {
 
     staticModels: [
       {
+        name: 'openrouter/free',
+        label: 'OpenRouter (Free Models Router)',
+        provider: 'OpenRouter',
+        isFree: true,
+        maxTokenAllowed: 200000,
+      },
+      {
         name: 'z-ai/glm-5.3-flash',
         label: 'GLM 5.3 Flash',
         provider: 'OpenRouter',
@@ -1103,4 +1112,9 @@ export const PROVIDER_METADATA = {
   },
 } satisfies Record<string, ProviderMetadata>;
 
-export const PROVIDER_LIST: ProviderMetadata[] = Object.values(PROVIDER_METADATA);
+const prioritizedSet = new Set<string>(PRIORITIZED_PROVIDERS);
+
+export const PROVIDER_LIST: ProviderMetadata[] = [
+  ...PRIORITIZED_PROVIDERS.map((name) => PROVIDER_METADATA[name]),
+  ...Object.values(PROVIDER_METADATA).filter((provider) => !prioritizedSet.has(provider.name)),
+];

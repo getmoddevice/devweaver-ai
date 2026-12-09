@@ -1,14 +1,18 @@
 {
-  "name": "bolt",
-  "description": "An AI Agent",
+  "name": "devweaver-ai",
+  "description": "Weave Full-Stack Web & Mobile Apps Instantly with Free AI Models",
   "private": true,
   "license": "MIT",
   "sideEffects": false,
   "type": "module",
   "version": "1.0.4",
+  "homepage": "https://github.com/getmoddevice/bolt.diy",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/getmoddevice/bolt.diy.git"
+  },
   "author": {
-    "name": "bolt.diy team",
-    "email": "maintainers@bolt.diy"
+    "name": "GETMODDEVICE — Md Jubair"
   },
   "scripts": {
     "deploy": "pnpm run build && wrangler deploy",
@@ -38,9 +42,9 @@
     "lint:fix": "npm run lint -- --fix && prettier app --write",
     "start": "vite preview --host :: --port 5173 --strictPort",
     "dockerstart": "vite preview --host 0.0.0.0 --port 5173 --strictPort",
-    "dockerrun": "docker run -it -d --name bolt-ai-live -p 5173:5173 --env-file .env.local bolt-ai",
-    "dockerbuild:prod": "docker build -t bolt-ai:production -t bolt-ai:latest --target bolt-ai-production .",
-    "dockerbuild": "docker build -t bolt-ai:development -t bolt-ai:latest --target development .",
+    "dockerrun": "docker run -it -d --name devweaver-ai-live -p 5173:5173 --env-file .env.local devweaver-ai",
+    "dockerbuild:prod": "docker build -t devweaver-ai:production -t devweaver-ai:latest --target devweaver-ai-production .",
+    "dockerbuild": "docker build -t devweaver-ai:development -t devweaver-ai:latest --target development .",
     "typecheck": "tsc",
     "update:ripgrep-wasm": "node scripts/update-ripgrep-wasm.mjs",
     "typegen": "wrangler types",

@@ -54,7 +54,7 @@ export async function getRestoredProjectCommands(snapshot: Snapshot, messages: U
 }
 
 function createSnapshotNotice(snapshotMessageId: string, summary: Snapshot['summary']): UIMessage[] {
-  const restoredAssistantText = 'Bolt restored this chat from a snapshot.';
+  const restoredAssistantText = 'DevWeaver AI restored this chat from a snapshot.';
 
   const restoredSummary = summary
     ? [

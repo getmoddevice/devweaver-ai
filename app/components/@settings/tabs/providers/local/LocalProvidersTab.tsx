@@ -311,7 +311,7 @@ export default function LocalProvidersTab() {
             <div>
               <h2 className="text-2xl font-semibold text-bolt-elements-textPrimary">Local providers</h2>
               <p className="text-sm text-bolt-elements-textSecondary">
-                Set the server URL to use local models in Bolt.
+                Set the server URL to use local models in DevWeaver AI.
               </p>
             </div>
           </div>

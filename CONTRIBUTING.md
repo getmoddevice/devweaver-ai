@@ -1,6 +1,6 @@
 # Contribution Guidelines
 
-Welcome! This guide provides all the details you need to contribute effectively to the project. Thank you for helping us make **bolt.diy** a better tool for developers worldwide. 💡
+Welcome! This guide provides all the details you need to contribute effectively to the project. Thank you for helping us make **DevWeaver AI** a better tool for developers worldwide. 💡
 
 ---
 
@@ -28,7 +28,7 @@ This project is governed by our **Code of Conduct**. By participating, you agree
 
 ### 1️⃣ Reporting Bugs or Feature Requests
 
-- Check the [issue tracker](https://github.com/stackblitz-labs/bolt.diy/issues) to avoid duplicates.
+- Check the [issue tracker](https://github.com/getmoddevice/bolt.diy/issues) to avoid duplicates.
 - Use issue templates (if available).
 - Provide detailed, relevant information and steps to reproduce bugs.
 
@@ -81,8 +81,8 @@ Interested in maintaining and growing the project? Fill out our [Contributor App
 - Prerequisites: Node.js and pnpm versions listed under [`engines` in package.json](package.json).
 - Clone the repository:
   ```bash
-  git clone https://github.com/stackblitz-labs/bolt.diy.git
-  cd bolt.diy
+  git clone https://github.com/getmoddevice/bolt.diy.git devweaver-ai
+  cd devweaver-ai
   ```
 - Install dependencies:
   ```bash
@@ -171,7 +171,7 @@ pnpm run dockerbuild
 **Option 2: Direct Docker Build Command**
 
 ```bash
-docker build -t bolt-ai:development . --target development
+docker build -t devweaver-ai:development . --target development
 ```
 
 **Option 3: Docker Compose Profile**
@@ -183,7 +183,7 @@ docker compose --profile development up
 #### Running the Development Container
 
 ```bash
-docker run -p 5173:5173 --env-file .env.local bolt-ai:development
+docker run -p 5173:5173 --env-file .env.local devweaver-ai:development
 ```
 
 ---
@@ -202,7 +202,7 @@ pnpm run dockerbuild:prod
 **Option 2: Direct Docker Build Command**
 
 ```bash
-docker build . --target bolt-ai-production
+docker build . --target devweaver-ai-production
 ```
 
 **Option 3: Docker Compose Profile**
@@ -214,7 +214,7 @@ docker compose --profile production up
 #### Running the Production Container
 
 ```bash
-docker run -p 5173:5173 --env-file .env.local bolt-ai:production
+docker run -p 5173:5173 --env-file .env.local devweaver-ai:production
 ```
 
 ---

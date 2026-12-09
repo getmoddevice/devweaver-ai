@@ -327,7 +327,7 @@ export default function SettingsTab() {
           <h2 id="appearance-heading" className="text-sm font-medium text-bolt-elements-textPrimary">
             Appearance
           </h2>
-          <p className="mt-1 text-xs text-bolt-elements-textSecondary">Bolt saves your theme in this browser.</p>
+          <p className="mt-1 text-xs text-bolt-elements-textSecondary">DevWeaver AI saves your theme in this browser.</p>
         </div>
         {(['light', 'dark'] as const).map((mode) => (
           <div key={mode} className="mb-4 last:mb-0">

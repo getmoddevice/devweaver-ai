@@ -117,7 +117,7 @@ export const projectToolDefinitions = {
   },
   project_run_command: {
     description:
-      'Run a shell command in the project and stream its output to Bolt Terminal. Run dependency installs separately and poll them to exit code 0 before starting the app or checks. Commands require approval.',
+      'Run a shell command in the project and stream its output to DevWeaver Terminal. Run dependency installs separately and poll them to exit code 0 before starting the app or checks. Commands require approval.',
     inputSchema: z.strictObject({
       command: z.string().min(1).max(4000),
       purpose: z

@@ -6,6 +6,7 @@ import { setSecureCookie } from '~/lib/api/secure-cookies';
 import type { MCPConfig } from '~/lib/services/mcpService';
 import { useMCPStore } from '~/lib/stores/mcp';
 import { DEFAULT_AVATARS, DEFAULT_AVATAR, updateProfile } from '~/lib/stores/profile';
+import { DEFAULT_ENABLED_PROVIDERS } from '~/lib/modules/llm/provider-metadata';
 import { providersStore, updateProviderSettings } from '~/lib/stores/settings';
 import { setTheme, themeStore } from '~/lib/stores/theme';
 import { THEMES, type Theme } from '~/types/theme';
@@ -15,7 +16,7 @@ const EMPTY_MCP_CONFIG = { mcpServers: {} };
 
 const SETUP_STEPS = [
   {
-    title: 'Set up Bolt',
+    title: 'Set up DevWeaver AI',
     description: 'Your name is optional. You can change your name and avatar later in Settings.',
   },
   {
@@ -90,13 +91,14 @@ export default function OnboardingDialog({ onComplete }: { onComplete: () => voi
     }
 
     /*
-     * Onboarding is an explicit provider selection step. Start with every
-     * provider disabled and enable only the selected provider when a key was
-     * supplied. Users can enable additional providers later in Settings.
+     * Keep prioritized free providers (Google Gemini, Groq, OpenRouter) enabled by default,
+     * and also enable the provider selected during onboarding when a key was supplied.
      */
     const currentProviders = providersStore.get();
     Object.keys(currentProviders).forEach((name) => {
-      updateProviderSettings(name, { enabled: name === providerName && Boolean(apiKey.trim()) });
+      updateProviderSettings(name, {
+        enabled: DEFAULT_ENABLED_PROVIDERS.has(name) || (name === providerName && Boolean(apiKey.trim())),
+      });
     });
 
     const providerSettings = providersStore.get();

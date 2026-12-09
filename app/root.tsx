@@ -21,6 +21,11 @@ export const links: LinksFunction = () => [
     href: '/favicon.svg',
     type: 'image/svg+xml',
   },
+  {
+    rel: 'apple-touch-icon',
+    href: '/logo.svg',
+    type: 'image/svg+xml',
+  },
 
   // Preload critical styles for faster FCP
   { rel: 'preload', href: tailwindReset, as: 'style' },

@@ -444,7 +444,7 @@ export const Menu = () => {
       >
         <div className="h-12 flex items-center justify-between px-4 border-b border-bolt-elements-borderColor bg-bolt-elements-background-depth-2 rounded-tr-2xl">
           <a href="/" className="flex items-center" aria-label="DevWeaver AI Home">
-            <DevWeaverLogo size="sm" />
+            
           </a>
           <div className="flex items-center gap-3">
             <HelpButton onClick={() => setIsDocumentationOpen(true)} />

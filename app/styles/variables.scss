@@ -686,3 +686,17 @@
   --bolt-elements-terminal-color-brightCyan: var(--bolt-terminal-brightCyan);
   --bolt-elements-terminal-color-brightWhite: var(--bolt-terminal-brightWhite);
 }
+
+:root[data-theme="dark"], :root {
+  --bolt-elements-bg-depth-1: #050807 !important;
+  --bolt-elements-bg-depth-2: #09120f !important;
+  --bolt-elements-bg-depth-3: #0f1f1a !important;
+  --bolt-elements-bg-depth-4: #142922 !important;
+  --bolt-elements-borderColor: rgba(16, 185, 129, 0.25) !important;
+  --bolt-elements-button-primary-background: #10b981 !important;
+  --bolt-elements-button-primary-text: #000000 !important;
+}
+body {
+  background: radial-gradient(circle at top, #071d16 0%, #050807 60%) !important;
+  padding-bottom: 76px !important;
+}

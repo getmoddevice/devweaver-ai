@@ -140,8 +140,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
           autoClose={3000}
         />
         <ScrollRestoration />
+        <MobileFloatingDock />
         <Scripts />
-              <MobileFloatingDock />
+              
       </body>
     </html>
   );

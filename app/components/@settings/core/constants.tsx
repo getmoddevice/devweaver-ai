@@ -1,4 +1,10 @@
-import {
+
+  {
+    id: 'about',
+    visible: true,
+    window: 'user',
+    order: 0,
+  },import {
   User,
   Settings,
   Bell,

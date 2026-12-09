@@ -108,3 +108,9 @@ html[data-animated-transitions='false'] *::after {
     scrollbar-color: var(--modern-scrollbar-thumb-backgroundHover) transparent;
   }
 }
+
+/* devweaver-glass-theme */
+body {
+  background: radial-gradient(circle at top, #071914 0%, #050807 65%) !important;
+  padding-bottom: 72px !important;
+}

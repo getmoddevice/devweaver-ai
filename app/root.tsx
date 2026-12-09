@@ -1,3 +1,4 @@
+import { MobileFloatingDock } from './components/ui/MobileFloatingDock';
 import { useStore } from '@nanostores/react';
 import tailwindReset from '@unocss/reset/tailwind-compat.css?url';
 import { useEffect } from 'react';
@@ -140,6 +141,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         />
         <ScrollRestoration />
         <Scripts />
+              <MobileFloatingDock />
       </body>
     </html>
   );
